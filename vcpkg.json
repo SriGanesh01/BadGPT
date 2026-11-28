@@ -1,0 +1,9 @@
+{
+  "name": "badgpt",
+  "version-string": "1.0.0",
+  "builtin-baseline": "594ad8871e1e8e45f8e626c015fd611163430207",
+  "dependencies": [
+    "fmt",
+    "glfw3"
+  ]
+}
