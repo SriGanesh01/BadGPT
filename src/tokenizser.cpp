@@ -1,7 +1,7 @@
 
 #include "tokenizser.hpp"
 
-std::vector<int> tokenize(const std::string &input) {
+std::vector<int> Tokenizer::tokenize(const std::string &input) {
 	std::vector<int> tokens;
 
 	for (unsigned char c : input)
@@ -13,7 +13,7 @@ std::vector<int> tokenize(const std::string &input) {
 	return tokens;
 }
 
-std::string detokenize(const std::vector<int>& tokens)
+std::string Tokenizer::detokenize(const std::vector<int>& tokens)
 {
 	//unsigned char str = '';
 	std::string str = "";

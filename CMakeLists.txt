@@ -6,7 +6,7 @@ project(BadGPT VERSION 1.0.0 LANGUAGES CXX)
 # Executable
 add_executable(BadGPT
     src/main.cpp
- "src/tokenizser.cpp")
+ "src/tokenizser.cpp" "src/vocabulary.cpp")
 
 # Header directories
 target_include_directories(BadGPT PRIVATE
