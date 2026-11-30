@@ -3,18 +3,30 @@
 #include <sstream>
 #include <string>
 #include <unordered_map>
+#include <utility>
 
 
 class Vocabulary
 {
 
 public:
-	void readFromCleanedTrainingData(std::string path, std::unordered_map<std::string, int>& vocabMap);
+	void readFromCleanedTrainingData(std::string path);
+	void tempPrintFromFile();
 	
+	std::string cleanedDataPath = "D:/AllPrimaryFolders/CustomGPTs/BadGPT/data/cleanData/testData.txt";
+	std::unordered_map<std::string, int> vocabMap;
+
 
 private:
-	void createJSON();
-	void updateToJSON();
+
+
+	//void createJSON();
+	void updateToJSON(std::string path);
+	void checkpointCurrJSON(); // Save a copy of current JSON to another location for safety.
 	void loadFromJSON(); // for Pauses in Data Gathering Vocabulary Defining
+
+
+	std::string dataPathJSON = "D:/AllPrimaryFolders/CustomGPTs/BadGPT/data/currentJSON/temptext.txt";
+	std::string checkpointDataPathJSON = "D:/AllPrimaryFolders/CustomGPTs/BadGPT/data/checkpointsJSON";
 
 };

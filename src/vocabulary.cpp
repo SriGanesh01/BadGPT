@@ -2,7 +2,7 @@
 #include "vocabulary.hpp"
 
 
-void Vocabulary::readFromCleanedTrainingData(std::string path, std::unordered_map<std::string,int>& vocabMap)
+void Vocabulary::readFromCleanedTrainingData(std::string path)
 {
 	std::ifstream testFile;
 
@@ -15,23 +15,44 @@ void Vocabulary::readFromCleanedTrainingData(std::string path, std::unordered_ma
 		std::string line;
 		while (testFile >> line)
 		{
-			vocabMap[line] = vocabMap.size();
+			if (!vocabMap.contains(line))
+			{
+				vocabMap[line] = vocabMap.size();
+			}
 		}
 	}
 
 	testFile.close();
 
+	updateToJSON(dataPathJSON);
+
 }
 
-void Vocabulary::createJSON()
+void Vocabulary::updateToJSON(std::string path)
 {
 	std::ofstream testJSON;
+	testJSON.open(path);
+
+	if (testJSON.is_open())
+	{
+		for (std::pair<std::string, int> m : vocabMap)
+		{
+			testJSON << m.first << " : " << m.second << std::endl;
+		}
+	}
+
+	testJSON.close();
 }
 
-void Vocabulary::updateToJSON()
+void Vocabulary::tempPrintFromFile()
 {
-	
+
 }
+
+//void Vocabulary::updateToJSON()
+//{
+//	
+//}
 
 void Vocabulary::loadFromJSON()
 {
