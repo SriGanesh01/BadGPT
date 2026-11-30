@@ -7,5 +7,6 @@
 #include <string>
 
 #include "tokenizser.hpp"
+#include "vocabulary.hpp"
 
 // TODO: Reference additional headers your program requires here.

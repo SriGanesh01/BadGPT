@@ -26,6 +26,16 @@ int main()
 
 	std::cout << str << std::endl;
 
+	Vocabulary m_vocabulary;
+	std::unordered_map<std::string, int> holds;
+	std::string path = "D:/AllPrimaryFolders/CustomGPTs/BadGPT/data/cleanData/testData.txt";
+	m_vocabulary.readFromCleanedTrainingData(path, holds);
+
+	for (auto m : holds)
+	{
+		cout << m.first << " : " << m.second << std::endl;
+	}
+
 	//free m_tokenizer;
 	//delete m_tokenizer;
 	//m_tokenizer = NULL;
