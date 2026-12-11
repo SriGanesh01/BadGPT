@@ -1,7 +1,12 @@
-//#pragma once
+#pragma once
 
 #include <string>
 #include <unordered_map>
+#include <utility>
+#include <fstream>
+#include <sstream>
+
+#include "extras/customUtilities.hpp"
 
 class JSONify
 {

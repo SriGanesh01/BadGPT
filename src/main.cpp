@@ -4,6 +4,8 @@
 #include <GLFW/glfw3.h>
 
 #include "BadGPT.hpp"
+#include "extras/customUtilities.hpp"
+#include "jsonify.hpp"
 
 
 using namespace std;
@@ -28,12 +30,14 @@ int main()
 
 	Vocabulary m_vocabulary;
 	
-	m_vocabulary.readFromCleanedTrainingData(m_vocabulary.cleanedDataPath);
+	//m_vocabulary.readFromCleanedTrainingData(m_vocabulary.cleanedDataPath);
 
-	//for (auto m : m_vocabulary.vocabMap)
-	//{
-	//	cout << m.first << " : " << m.second << std::endl;
-	//}
+	m_vocabulary.loadFromJSON();
+
+	for (auto m : m_vocabulary.vocabMap)
+	{
+		cout << m.first << " : " << m.second << std::endl;
+	}
 
 	//free m_tokenizer;
 	//delete m_tokenizer;

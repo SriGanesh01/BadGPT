@@ -8,6 +8,8 @@ void Vocabulary::readFromCleanedTrainingData(std::string path)
 
 	//while (testFile.open(path))
 	//std::sstream ss;
+
+
 	testFile.open(path);
 
 	if (testFile.is_open())
@@ -24,11 +26,13 @@ void Vocabulary::readFromCleanedTrainingData(std::string path)
 
 	testFile.close();
 
+	updateToTEXT(dataPathTEXT);
 	updateToJSON(dataPathJSON);
+
 
 }
 
-void Vocabulary::updateToJSON(std::string path)
+void Vocabulary::updateToTEXT(std::string path)
 {
 	std::ofstream testJSON;
 	testJSON.open(path);
@@ -44,6 +48,14 @@ void Vocabulary::updateToJSON(std::string path)
 	testJSON.close();
 }
 
+void Vocabulary::updateToJSON(std::string path)
+{
+
+	JSONify m_jsonify;
+	m_jsonify.convertToJSON(path, vocabMap);
+	
+}
+
 void Vocabulary::tempPrintFromFile()
 {
 
@@ -56,5 +68,7 @@ void Vocabulary::tempPrintFromFile()
 
 void Vocabulary::loadFromJSON()
 {
-	
+	JSONify m_jsonify;
+
+	vocabMap = m_jsonify.convertFromJSON(dataPathJSON);
 }
