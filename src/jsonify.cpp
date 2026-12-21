@@ -52,7 +52,21 @@ std::unordered_map<std::string, int> JSONify::convertFromJSON(std::string fromPa
 					temppo.push_back(token);
 				}
 
-				ans[temppo[0]] = stoi(temppo[1]);
+				std::string asqyt = temppo[1];
+				asqyt.pop_back();
+				asqyt = c_trim(asqyt);
+
+				std::string saqwt = temppo[0];
+
+				std::reverse(saqwt.begin(), saqwt.end());
+				saqwt.pop_back();
+				saqwt.pop_back();
+				std::reverse(saqwt.begin(), saqwt.end());
+				saqwt.pop_back();
+
+				saqwt = c_trim(saqwt);
+
+				ans[saqwt] = std::stoi(asqyt);
 				temppo.clear();
 			}
 		}

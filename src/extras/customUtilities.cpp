@@ -9,7 +9,8 @@ std::string c_trim(std::string str)
 	ret = c_rtrim(str);
 	ret = c_ltrim(ret);
 
-	
+	//std::reverse(ret.begin(), ret.end());
+
 	return ret;
 }
 
@@ -28,6 +29,8 @@ std::string c_rtrim(std::string str)
 		}
 	}
 
+	std::reverse(ret.begin(), ret.end());
+
 	return ret;
 }
 
@@ -45,6 +48,8 @@ std::string c_ltrim(std::string str)
 			ret += str[i];
 		}
 	}
+
+	//std::reverse(ret.begin(), ret.end());
 
 	return ret;
 }
