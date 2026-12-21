@@ -4,17 +4,20 @@
 std::string c_trim(std::string str)
 {
 
-	c_rtrim(str);
-	c_ltrim(str);
+	std::string ret = "";
 
-	return std::string();
+	ret = c_rtrim(str);
+	ret = c_ltrim(ret);
+
+	
+	return ret;
 }
 
 std::string c_rtrim(std::string str)
 {
 
 	bool temp = false;
-	bool ret = "";
+	std::string ret = "";
 
 	for (int i = str.size() - 1; i >= 0; i--)
 	{
@@ -25,14 +28,14 @@ std::string c_rtrim(std::string str)
 		}
 	}
 
-	return std::string();
+	return ret;
 }
 
 std::string c_ltrim(std::string str)
 {
 
 	bool temp = false;
-	bool ret = "";
+	std::string ret = "";
 
 	for (int i = 0; i < str.size(); i++)
 	{
@@ -43,7 +46,5 @@ std::string c_ltrim(std::string str)
 		}
 	}
 
-	return std::string();
-
-	return std::string();
+	return ret;
 }

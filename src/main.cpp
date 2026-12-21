@@ -30,9 +30,9 @@ int main()
 
 	Vocabulary m_vocabulary;
 	
-	//m_vocabulary.readFromCleanedTrainingData(m_vocabulary.cleanedDataPath);
+	m_vocabulary.readFromCleanedTrainingData(m_vocabulary.cleanedDataPath);
 
-	m_vocabulary.loadFromJSON();
+	//m_vocabulary.loadFromJSON();
 
 	for (auto m : m_vocabulary.vocabMap)
 	{

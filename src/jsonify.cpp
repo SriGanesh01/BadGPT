@@ -1,5 +1,6 @@
 #include "jsonify.hpp"
 
+// Fake / False JSON Parser
 
 void JSONify::convertToJSON(std::string toPath, std::unordered_map<std::string, int> vocab)
 {
@@ -47,7 +48,7 @@ std::unordered_map<std::string, int> JSONify::convertFromJSON(std::string fromPa
 
 				while (getline(ss, token, ':'))
 				{
-					c_trim(token);
+					token = c_trim(token);
 					temppo.push_back(token);
 				}
 
