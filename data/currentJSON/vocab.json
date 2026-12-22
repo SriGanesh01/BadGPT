@@ -1,15 +1,24 @@
 {
 
+	"a." : 15,
 	"an" : 0,
-	"away." : 7,
 	"apple" : 1,
-	"the" : 5,
+	"away." : 7,
 	"a" : 2,
+	"the" : 5,
 	"day" : 3,
 	"keeps" : 4,
 	"doctor" : 6,
 	"so" : 8,
 	"eat" : 9,
+	"Test" : 18,
 	"apples." : 10,
+	"Carbon" : 11,
+	"Copy" : 12,
+	"of" : 13,
+	"Pancake." : 14,
+	"This" : 16,
+	"is" : 17,
+	"Data." : 19,
 
 }

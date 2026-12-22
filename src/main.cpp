@@ -29,13 +29,15 @@ int main()
 	std::cout << str << std::endl;
 
 	Vocabulary m_vocabulary;
-	
-	//m_vocabulary.readFromCleanedTrainingData(m_vocabulary.cleanedDataPath);
 
 	m_vocabulary.loadFromJSON();
+	
+	m_vocabulary.readFromCleanedTrainingData(m_vocabulary.cleanedDataPath);
+
 
 	// JSON has \t for formatting, currently, that is being printed too, Add Code to ignore that tab later.
 	//Update Have a terrible fix, need further scruteny...
+	// just Fixed by popping and reversing multiple times...
 
 	for (auto m : m_vocabulary.vocabMap)
 	{
