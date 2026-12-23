@@ -1,6 +1,8 @@
 
 #include "vocabulary.hpp"
 
+// UPDATE TO GET INPUT FROM TOKENIZER INSTEAD> ALSO. FIX THE JSONIFY PARSER TO NOT SPLIT USING :...
+
 
 void Vocabulary::readFromCleanedTrainingData(std::string path)
 {
