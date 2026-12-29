@@ -1,27 +1,56 @@
 
 #include "tokenizser.hpp"
 
-std::vector<int> Tokenizer::tokenize(const std::string &input) {
-	std::vector<int> tokens;
+std::vector<std::string> Tokenizer::tokenize(std::string path) {
+	
 
-	for (unsigned char c : input)
+	
+
+	std::ifstream testFile;
+
+	testFile.open(path);
+
+	if (testFile.is_open())
 	{
-		//unsigned char temp = static_cast<unsigned char>(c);
-		tokens.push_back(c);
+		std::string line;
+		char c;
+		while (testFile.get(c))
+		{
+			//for (char c : line)
+			//{
+				//unsigned char temp = static_cast<unsigned char>(c);
+				std::string temp_c;
+				temp_c = c;
+				tokens.push_back(temp_c);
+			//}
+		}
+		
+		
+
 	}
+
+	testFile.close();
+
+
 
 	return tokens;
 }
 
-std::string Tokenizer::detokenize(const std::vector<int>& tokens)
+std::string Tokenizer::detokenize(const std::vector<std::string>& tokens)
 {
 	//unsigned char str = '';
 	std::string str = "";
-	for (int m : tokens)
+	for (std::string m : tokens)
 	{
-		unsigned char temp = static_cast<char>(m);
-		str += temp;
+		//unsigned char temp = static_cast<char>(m);
+		str += m;
 		//str += m;
 	}
 	return str;
+}
+
+const std::vector<std::string>& Tokenizer::getTokens() const
+{
+	// TODO: insert return statement here
+	return tokens;
 }

@@ -6,29 +6,42 @@
 
 void Vocabulary::readFromCleanedTrainingData(std::string path)
 {
-	std::ifstream testFile;
+	Tokenizer m_tokenizer;
 
-	//while (testFile.open(path))
-	//std::sstream ss;
+	m_tokenizer.tokenize(path);
 
 
-	testFile.open(path);
-
-	if (testFile.is_open())
+	for (auto w : m_tokenizer.getTokens())
 	{
-		std::string line;
-		while (testFile >> line)
+		if (!vocabMap.contains(w))
 		{
-			if (!vocabMap.contains(line))
-			{
-				vocabMap[line] = vocabMap.size();
-			}
+			vocabMap[w] = vocabMap.size();
 		}
 	}
 
-	testFile.close();
+	//std::ifstream testFile;
 
-	updateToTEXT(dataPathTEXT);
+	////while (testFile.open(path))
+	////std::sstream ss;
+
+
+	//testFile.open(path);
+
+	//if (testFile.is_open())
+	//{
+	//	std::string line;
+	//	while (testFile >> line)
+	//	{
+	//		if (!vocabMap.contains(line))
+	//		{
+	//			vocabMap[line] = vocabMap.size();
+	//		}
+	//	}
+	//}
+
+	//testFile.close();
+
+	//updateToTEXT(dataPathTEXT);
 	updateToJSON(dataPathJSON);
 
 
@@ -58,19 +71,14 @@ void Vocabulary::updateToJSON(std::string path)
 	
 }
 
-void Vocabulary::tempPrintFromFile()
-{
-
-}
-
-//void Vocabulary::updateToJSON()
-//{
-//	
-//}
-
 void Vocabulary::loadFromJSON()
 {
 	JSONify m_jsonify;
 
 	vocabMap = m_jsonify.convertFromJSON(dataPathJSON);
+}
+
+void Vocabulary::tempPrintFromFile()
+{
+
 }

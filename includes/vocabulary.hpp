@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "jsonify.hpp"
+#include "tokenizser.hpp"
 
 
 class Vocabulary

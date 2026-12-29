@@ -18,10 +18,10 @@ int main()
 	//std::cout << "Hello CMake." << std::endl;
 	std::string input = "Hello, Cmake!";
 
-	std::vector<int> tokens = m_tokenizer.tokenize(input);
+	std::vector<std::string> tokens = m_tokenizer.tokenize(input);
 	std::string str = m_tokenizer.detokenize(m_tokenizer.tokenize(input));
 
-	for (int token : tokens)
+	for (std::string token : tokens)
 	{
 		//std::cout << token << " ";
 	}
