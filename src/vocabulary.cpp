@@ -4,7 +4,7 @@
 // UPDATE TO GET INPUT FROM TOKENIZER INSTEAD> ALSO. FIX THE JSONIFY PARSER TO NOT SPLIT USING :...
 
 
-void Vocabulary::readFromCleanedTrainingData(std::string path)
+std::vector<int> Vocabulary::buildVocabulary(std::string path)
 {
 	Tokenizer m_tokenizer;
 
@@ -15,6 +15,7 @@ void Vocabulary::readFromCleanedTrainingData(std::string path)
 	{
 		if (!vocabMap.contains(w))
 		{
+			vocabMapByID[vocabMap.size()] = w;
 			vocabMap[w] = vocabMap.size();
 		}
 	}
@@ -44,6 +45,17 @@ void Vocabulary::readFromCleanedTrainingData(std::string path)
 	//updateToTEXT(dataPathTEXT);
 	updateToJSON(dataPathJSON);
 
+	std::vector<std::string> tempTest = m_tokenizer.getTokens();
+
+	std::vector<int> tokenizerTokens = encode_vocabulary(tempTest);
+
+	//for (auto m : m_vocabulary.vocabMap)
+	//{
+	//	cout << m.first << " : " << m.second << std::endl;
+	//}
+
+	
+	return tokenizerTokens;
 
 }
 
@@ -76,6 +88,31 @@ void Vocabulary::loadFromJSON()
 	JSONify m_jsonify;
 
 	vocabMap = m_jsonify.convertFromJSON(dataPathJSON);
+	vocabMapByID = reverseMap(vocabMap);
+}
+
+std::vector<int> Vocabulary::encode_vocabulary(const std::vector<std::string>& vocab)
+{
+	std::vector<int> resultt;
+
+	for (std::string w : vocab)
+	{
+		resultt.push_back(vocabMap[w]);
+	}
+
+	return resultt;
+}
+
+std::vector<std::string> Vocabulary::decode_vocabulary(const std::vector<int>& tokens)
+{
+	std::vector<std::string> resultt;
+
+	for (int w : tokens)
+	{
+		resultt.push_back(vocabMapByID[w]);
+	}
+
+	return resultt;
 }
 
 void Vocabulary::tempPrintFromFile()

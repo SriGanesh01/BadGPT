@@ -5,6 +5,7 @@
 #include <string>
 #include <unordered_map>
 #include <utility>
+#include <iostream>
 
 #include "jsonify.hpp"
 #include "tokenizser.hpp"
@@ -14,13 +15,16 @@ class Vocabulary
 {
 
 public:
-	void readFromCleanedTrainingData(std::string path);
+	std::vector<int> buildVocabulary(std::string path);
 	void tempPrintFromFile();
 	void loadFromJSON(); // for Pauses in Data Gathering Vocabulary Defining
+	std::vector<int> encode_vocabulary(const std::vector<std::string>&);
+	std::vector<std::string> decode_vocabulary(const std::vector<int>&);
 	
 	std::string cleanedDataPath = "D:/AllPrimaryFolders/CustomGPTs/BadGPT/data/cleanData/testData.txt";
-	std::unordered_map<std::string, int> vocabMap;
 
+	std::unordered_map<std::string, int> vocabMap;
+	std::unordered_map<int, std::string> vocabMapByID;
 
 private:
 

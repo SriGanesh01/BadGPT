@@ -53,3 +53,14 @@ std::string c_ltrim(std::string str)
 
 	return ret;
 }
+
+std::unordered_map<int, std::string> reverseMap(std::unordered_map<std::string, int> normalMap)
+{
+	std::unordered_map<int, std::string> reverseMap;
+
+	for (std::pair<std::string, int> w : normalMap)
+	{
+		reverseMap[w.second] = w.first;
+	}
+	return reverseMap;
+}

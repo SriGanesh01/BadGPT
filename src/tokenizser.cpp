@@ -8,6 +8,8 @@ std::vector<std::string> Tokenizer::tokenize(std::string path) {
 
 	std::ifstream testFile;
 
+	tokens.clear();
+
 	testFile.open(path);
 
 	if (testFile.is_open())
