@@ -20,8 +20,18 @@ int main()
 	std::vector<int> tempTest1 = m_vocabulary.buildVocabulary(m_vocabulary.cleanedDataPath);
 	std::vector<std::string> tempTest2 = m_vocabulary.decode_vocabulary(tempTest1);
 
-	m_trainingData.createTrainingData(tempTest1);
-	std::vector<std::pair<std::vector<int>, std::vector<int>>> tew = m_trainingData.getTrainingDataPoints();
+
+	std::vector<std::pair<std::vector<int>, std::vector<int>>> tew; 
+	try
+	{
+		tew = m_trainingData.createTrainingData(tempTest1, /* vecSize = */ 0); // only Positive
+	}
+	catch(std::invalid_argument& e)
+	{
+		std::cout << e.what();
+	}
+
+	 //m_trainingData.getTrainingDataPoints();
 
 	for (auto w : tew)
 	{
@@ -37,6 +47,7 @@ int main()
 		}
 		std::cout << std::endl;
 	}
+
 	//std::cout << "//" << std::endl;
 	//for (auto w : tempTest2)
 	//{
